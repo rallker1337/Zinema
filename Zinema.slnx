@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="Zinema/Zinema.csproj" />
+  <Project Path="Zinema.Application/Zinema.Application.csproj" />
+  <Project Path="Zinema.Domain/Zinema.Domain.csproj" />
+  <Project Path="Zinema.Helpers/Zinema.Helpers.csproj" />
+  <Project Path="Zinema.ConsoleApp/Zinema.ConsoleApp.csproj" />
 </Solution>
