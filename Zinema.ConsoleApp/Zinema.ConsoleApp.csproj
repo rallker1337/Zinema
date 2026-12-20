@@ -7,4 +7,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Zinema.Application\Zinema.Application.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -6,7 +6,10 @@ namespace Zinema
     {
         static void Main(string[] args)
         {
-            _ = new MainMenu();
+            StringMenu stringMenu = new StringMenu();
+            CinemaMenu cinemaMenu = new CinemaMenu();
+            MainMenu mainMenu = new MainMenu(cinemaMenu, stringMenu);
+            mainMenu.DisplayMenu();
         }
     }
 }
