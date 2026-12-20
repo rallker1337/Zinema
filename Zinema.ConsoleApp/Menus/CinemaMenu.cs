@@ -4,8 +4,8 @@ using System.Text;
 using Zinema.ConsoleApp.Helpers;
 using Zinema.Application.Interfaces;
 using Zinema.Application.Services;
-using static System.Console;
 using Zinema.Domain;
+using static System.Console;
 
 namespace Zinema.ConsoleApp.Menus
 {
@@ -40,7 +40,7 @@ namespace Zinema.ConsoleApp.Menus
                         DisplaSoloMenu(prompt);
                         break;
                     case "2":
-                        //var stringMenu = new StringMenu();
+                        DisplayGroupMenu(prompt);
                         break;
                     case "0":
                         isRunning = false;
@@ -55,7 +55,7 @@ namespace Zinema.ConsoleApp.Menus
 
         public void DisplaSoloMenu(string prompt)
         {
-            bool soloIsRunning = true;
+            bool isRunning = true;
 
             do
             {
@@ -66,7 +66,7 @@ namespace Zinema.ConsoleApp.Menus
                 {
                     Customer customer = new Customer(ageInt);
                     var ticketPrice = _cinemaService.GetTicketPrice(customer);
-                    MenuHelper.ClearAndPrompt($"The ticket price for a solo ticket is: {ticketPrice}Sek {Environment.NewLine}" +
+                    MenuHelper.ClearAndPrompt($"The ticket price for a solo ticket is: {ticketPrice} Sek {Environment.NewLine}" +
                         $"1. New customer {Environment.NewLine}" +
                         $"0. Return to Cinema Menu");
                     var soloInput = ReadKey().KeyChar.ToString();
@@ -77,7 +77,10 @@ namespace Zinema.ConsoleApp.Menus
                             MenuHelper.ClearAndPrompt(prompt);
                             break;
                         case "0":
-                            soloIsRunning = false;
+                            isRunning = false;
+                            break;
+                        default:
+                            prompt = _wrongInputMessage;
                             break;
                     }
                 }
@@ -85,7 +88,71 @@ namespace Zinema.ConsoleApp.Menus
                 {
                     MenuHelper.ClearAndPrompt("Invalid age input. Please enter a valid number.");
                 }
-            } while (soloIsRunning);
+            } while (isRunning);
+        }
+
+        public void DisplayGroupMenu(string prompt)
+        {
+            string menuPrompt = "Enter group size: ";
+            bool isRunning = true;
+            List<Customer> customers = new List<Customer>();
+
+            do
+            {
+                MenuHelper.ClearAndPrompt(menuPrompt);
+
+                var groupSizeInput = ReadLine();
+
+                if (int.TryParse(groupSizeInput, out int groupSize))
+                {
+                    for (int i = 1; i <= groupSize; i++)
+                    {
+                        MenuHelper.ClearAndPrompt($"Enter age for customer {i}: ");
+
+                        var ageInput = ReadLine();
+
+                        if (int.TryParse(ageInput, out int ageInt))
+                        {
+                            Customer customer = new Customer(ageInt);
+                            customers.Add(customer);
+
+                        }
+                        else
+                        {
+                            MenuHelper.ClearAndPrompt("Invalid age input. Please enter a valid number.");
+                            i--; // Decrement i to repeat this iteration
+                        }
+                    }
+
+                    var receipt = GetGroupRecept(customers);
+                    MenuHelper.ClearAndPrompt(
+                        $"{receipt}{Environment.NewLine}Press any key to return to the Cinema Menu...");
+
+                    ReadKey(intercept: true);
+                    isRunning = false;
+                }
+                else
+                {
+                    menuPrompt = $"Invalid group size input {Environment.NewLine}" +
+                        $"Please enter a valid number:";
+                    MenuHelper.ClearAndPrompt("Invalid group size input. Please enter a valid number.");
+                }
+            } while (isRunning);
+        }
+
+        public string GetGroupRecept(List<Customer> customers)
+        {
+            string receipt = "";
+
+            foreach (Customer customer in customers)
+            {
+                receipt += $"#{customer.Id}. {Environment.NewLine}" +
+                    $"Age: {customer.Age} {Environment.NewLine}" +
+                    $"Price: {_cinemaService.GetTicketPrice(customer)} Sek {Environment.NewLine}" +
+                    $"--------------{Environment.NewLine}";
+            }
+
+            return receipt + $"Total Price: {_cinemaService.GetGroupTicketPrice(customers)} Sek {Environment.NewLine}";
         }
     }
 }

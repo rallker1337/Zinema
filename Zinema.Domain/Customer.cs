@@ -4,8 +4,8 @@ namespace Zinema.Domain
 {
     public class Customer
     {
-        private readonly int _idCounter = 1;
-        private static int Id;
+        private static int _idCounter = 1;
+        public int Id;
         public readonly int Age;
 
         public Customer(int age)
