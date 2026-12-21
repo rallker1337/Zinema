@@ -35,16 +35,16 @@ namespace Zinema.ConsoleApp.Menus
                 var input = ReadKey().KeyChar.ToString();
                 switch (input)
                 {
-                    case "1":
+                    case "1": // Navigate to the Cinema Menu
                         _cinemaMenu.DisplayMenu();
                         break;
-                    case "2":
+                    case "2": // Navigate to the String Menu
                         _stringMenu.DisplayMenu();
                         break;
-                    case "0":
+                    case "0": // Exit the application
                         isRunning = false;
                         break;
-                    default:
+                    default: // Handle invalid input
                         prompt = _wrongInputMessage;
                         break;
                 }

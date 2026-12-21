@@ -36,13 +36,13 @@ namespace Zinema.ConsoleApp.Menus
                 var input = ReadKey().KeyChar.ToString();
                 switch (input)
                 {
-                    case "1":
+                    case "1": // Navigate to the Solo Menu
                         DisplaSoloMenu(prompt);
                         break;
-                    case "2":
+                    case "2": // Navigate to the Group Menu
                         DisplayGroupMenu(prompt);
                         break;
-                    case "0":
+                    case "0": // Return to Main Menu
                         isRunning = false;
                         break;
                     default:
@@ -73,10 +73,10 @@ namespace Zinema.ConsoleApp.Menus
 
                     switch (soloInput)
                     {
-                        case "1":
+                        case "1": // Run the solo menu again for a new customer
                             MenuHelper.ClearAndPrompt(prompt);
                             break;
-                        case "0":
+                        case "0": // Return to Cinema Menu
                             isRunning = false;
                             break;
                         default:
@@ -111,11 +111,10 @@ namespace Zinema.ConsoleApp.Menus
 
                         var ageInput = ReadLine();
 
-                        if (int.TryParse(ageInput, out int ageInt))
+                        if (int.TryParse(ageInput, out int ageInt)) // If age is valid, create a new customer and add to the list
                         {
                             Customer customer = new Customer(ageInt);
                             customers.Add(customer);
-
                         }
                         else
                         {
@@ -152,7 +151,8 @@ namespace Zinema.ConsoleApp.Menus
                     $"--------------{Environment.NewLine}";
             }
 
-            return receipt + $"Total Price: {_cinemaService.GetGroupTicketPrice(customers)} Sek {Environment.NewLine}";
+            return receipt + $"Ticket count: {customers.Count()} {Environment.NewLine}" +
+                $"Total Price: {_cinemaService.GetGroupTicketPrice(customers)} Sek {Environment.NewLine}";
         }
     }
 }

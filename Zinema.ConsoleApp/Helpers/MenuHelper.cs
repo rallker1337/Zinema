@@ -7,6 +7,7 @@ namespace Zinema.ConsoleApp.Helpers
 {
     internal class MenuHelper
     {
+        // Clears the console and displays a prompt message
         public static void ClearAndPrompt(string message)
         {
             Clear();

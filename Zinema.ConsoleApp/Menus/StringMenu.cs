@@ -32,13 +32,13 @@ namespace Zinema.ConsoleApp.Menus
                 var input = ReadKey().KeyChar.ToString();
                 switch (input)
                 {
-                    case "1":
+                    case "1": // Run the WordRepeater method
                         WordRepeater();
                         break;
-                    case "2":
+                    case "2": // Run the ThirdWordWriter method
                         ThirdWordWriter();
                         break;
-                    case "0":
+                    case "0": // Return to Main Menu
                         isRunning = false;
                         break;
                     default:
@@ -83,7 +83,32 @@ namespace Zinema.ConsoleApp.Menus
 
         public void ThirdWordWriter()
         {
+            string prompt = "Write a sentence and press enter: ";
+            bool isRunning = true;
+            do
+            {
+                MenuHelper.ClearAndPrompt(prompt);
+                var input = ReadLine();
 
+                if (!string.IsNullOrWhiteSpace(input) && input.Split(" ").Length > 0)
+                {
+                    var words = input.Split(" ");
+                    string? thirdWordSentence = "";
+                    for (int i = 0; i < words.Length; i += 3)
+                    {
+                        thirdWordSentence += words[i] + " ";
+                    }
+                    WriteLine(thirdWordSentence.ToString().Trim());
+                    WriteLine("Press any key to return to the menu...");
+                    ReadKey();
+                    isRunning = false;
+                }
+                else
+                {
+                    prompt = "Input cannot be empty. Please try again: ";
+                }
+            }
+            while (isRunning);
         }
     }
 }
