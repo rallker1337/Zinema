@@ -94,7 +94,7 @@ namespace Zinema.ConsoleApp.Menus
                 {
                     var words = input.Split(" ");
                     string? thirdWordSentence = "";
-                    for (int i = 0; i < words.Length; i += 3)
+                    for (int i = 2; i < words.Length; i += 3)
                     {
                         thirdWordSentence += words[i] + " ";
                     }
