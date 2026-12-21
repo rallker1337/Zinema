@@ -10,8 +10,8 @@ namespace Zinema.ConsoleApp.Menus
     internal class StringMenu : IMenu
     {
         private static string _menuMessage = $"String Menu{Environment.NewLine}" +
-            $"1. Repeat input{Environment.NewLine}" +
-            $"2. Third word{Environment.NewLine}" +
+            $"1. Repeat input 10x {Environment.NewLine}" +
+            $"2. Write out every third word of input {Environment.NewLine}" +
             $"0. Return to Main Menu";
 
         private static string _wrongInputMessage = _menuMessage + $"{Environment.NewLine}Invalid option. Please try again.";
@@ -33,10 +33,10 @@ namespace Zinema.ConsoleApp.Menus
                 switch (input)
                 {
                     case "1":
-                        //var cinemaMenu = new CinemaMenu();
+                        WordRepeater();
                         break;
                     case "2":
-                        //var stringMenu = new StringMenu();
+                        ThirdWordWriter();
                         break;
                     case "0":
                         isRunning = false;
@@ -47,6 +47,43 @@ namespace Zinema.ConsoleApp.Menus
                 }
             }
             while (isRunning);
+        }
+
+        public void WordRepeater()
+        {
+            string prompt = "Write a sentence and press enter: ";
+            bool isRunning = true;
+            do
+            {
+                MenuHelper.ClearAndPrompt(prompt);
+                string? input = ReadLine();
+
+                if (!string.IsNullOrWhiteSpace(input))
+                {
+                    string repeatedInput = string.Empty;
+
+                    for (int i = 1; i <= 10; i++)
+                    {
+                        repeatedInput += $"{i}. " + input + " ";
+                    }
+
+                    WriteLine(repeatedInput);
+                    WriteLine("Press any key to return to the menu...");
+                    ReadKey();
+                    isRunning = false;
+                }
+                else
+                {
+                    prompt = $"Input cannot be empty and has to have at least one word. {Environment.NewLine}" +
+                        $"Please try again: ";
+                }
+            }
+            while (isRunning);
+        }
+
+        public void ThirdWordWriter()
+        {
+
         }
     }
 }
